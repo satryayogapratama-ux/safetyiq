@@ -1,0 +1,138 @@
+{
+  "timestamp": "2026-04-26T19:44:43.620747",
+  "training_metrics": {
+    "precision": 0.8641975308641975,
+    "recall": 0.958904109589041,
+    "f1_score": 0.9090909090909091,
+    "accuracy": 0.86,
+    "training_samples": 400,
+    "test_samples": 100
+  },
+  "feature_importance": {
+    "equipment_age": 0.12252547433681453,
+    "overtime_hours": 0.14514080090419182,
+    "near_miss_count": 0.12687196720736899,
+    "maintenance_overdue_days": 0.1992670800527433,
+    "cert_compliance_pct": 0.2017485189403908,
+    "temperature": 0.0790163967232281,
+    "shift_type_encoded": 0.12542976183526264
+  },
+  "predictions": [
+    {
+      "name": "Drilling Zone - Onshore Platform",
+      "prediction": {
+        "risk_score": 63.9,
+        "risk_level": "HIGH",
+        "emoji": "\ud83d\udd34",
+        "confidence": 56.6,
+        "incident_probability": 0.6389
+      },
+      "explanation": {
+        "top_factors": [
+          {
+            "feature": "cert_compliance_pct",
+            "value": 88,
+            "importance": 0.2017
+          },
+          {
+            "feature": "maintenance_overdue_days",
+            "value": 36,
+            "importance": 0.1993
+          },
+          {
+            "feature": "temperature",
+            "value": 42,
+            "importance": 0.079
+          }
+        ]
+      }
+    },
+    {
+      "name": "Coal Processing Plant - Primary Crusher",
+      "prediction": {
+        "risk_score": 95.4,
+        "risk_level": "CRITICAL",
+        "emoji": "\ud83d\udea8",
+        "confidence": 81.0,
+        "incident_probability": 0.9537
+      },
+      "explanation": {
+        "top_factors": [
+          {
+            "feature": "maintenance_overdue_days",
+            "value": 90,
+            "importance": 0.1993
+          },
+          {
+            "feature": "cert_compliance_pct",
+            "value": 76,
+            "importance": 0.2017
+          },
+          {
+            "feature": "temperature",
+            "value": 35,
+            "importance": 0.079
+          }
+        ]
+      }
+    },
+    {
+      "name": "Heavy Equipment Maintenance Bay",
+      "prediction": {
+        "risk_score": 10.1,
+        "risk_level": "LOW",
+        "emoji": "\ud83d\udfe2",
+        "confidence": 75.4,
+        "incident_probability": 0.1008
+      },
+      "explanation": {
+        "top_factors": [
+          {
+            "feature": "cert_compliance_pct",
+            "value": 95,
+            "importance": 0.2017
+          },
+          {
+            "feature": "temperature",
+            "value": 28,
+            "importance": 0.079
+          },
+          {
+            "feature": "maintenance_overdue_days",
+            "value": 9,
+            "importance": 0.1993
+          }
+        ]
+      }
+    },
+    {
+      "name": "Chemical Storage & Handling Facility",
+      "prediction": {
+        "risk_score": 94.5,
+        "risk_level": "CRITICAL",
+        "emoji": "\ud83d\udea8",
+        "confidence": 80.0,
+        "incident_probability": 0.9446
+      },
+      "explanation": {
+        "top_factors": [
+          {
+            "feature": "maintenance_overdue_days",
+            "value": 126,
+            "importance": 0.1993
+          },
+          {
+            "feature": "cert_compliance_pct",
+            "value": 72,
+            "importance": 0.2017
+          },
+          {
+            "feature": "overtime_hours",
+            "value": 11.5,
+            "importance": 0.1451
+          }
+        ]
+      }
+    }
+  ]
+}

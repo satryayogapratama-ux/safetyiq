@@ -1,0 +1,124 @@
+# SafetyIQ Enterprise Configuration
+# Customize based on your deployment mode and data residency requirements
+
+# ========================================
+# AI PROVIDER CONFIGURATION
+# ========================================
+# Supported providers: gemini, openai, anthropic, azure, ollama, none
+ai_provider: "ollama"  # Start with local Ollama (air-gapped)
+
+# API Key environment variable (leave empty for local/offline providers)
+# Examples:
+#   - For Gemini: api_key_env: "GEMINI_API_KEY"
+#   - For OpenAI: api_key_env: "OPENAI_API_KEY"
+#   - For Anthropic: api_key_env: "ANTHROPIC_API_KEY"
+api_key_env: ""
+
+# Provider-specific configuration
+# OLLAMA CONFIGURATION (local AI, air-gapped)
+ollama:
+  base_url: "http://localhost:11434"
+  model: "mistral"  # or "neural-chat", "openchat", etc.
+
+# AZURE OPENAI CONFIGURATION (enterprise, regional)
+azure:
+  endpoint: "https://your-company.openai.azure.com/"
+  deployment: "gpt-4"  # Your Azure deployment name
+
+# Fallback provider chain (if primary fails)
+# Example: try Ollama first, then rule-based
+fallback_chain:
+  - "ollama"      # Try local Ollama
+  - "none"        # Fallback to rule-based (always works)
+
+# ========================================
+# SECURITY CONFIGURATION
+# ========================================
+security:
+  # Enable data masking (recommended for all modes)
+  data_masking: true
+  
+  # Enable AES-256 encryption for local storage
+  # Note: Requires 'cryptography' package: pip install cryptography
+  encryption_enabled: true
+  
+  # Environment variable for encryption key (BYOK - Bring Your Own Key)
+  # Generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+  # Set in your shell: export SAFETYIQ_ENCRYPTION_KEY="<key>"
+  encryption_key_env: "SAFETYIQ_ENCRYPTION_KEY"
+  
+  # Audit log path (relative to SafetyIQ directory)
+  audit_log_path: "audit_logs.json"
+  
+  # Security mode: 'cloud', 'hybrid', or 'air-gapped'
+  # - cloud: Data sent to AI provider (with masking)
+  # - hybrid: Local ML + LLM only gets masked summary
+  # - air-gapped: 100% local, Ollama only, zero internet
+  security_mode: "air-gapped"
+  
+  # Data residency region (for compliance checks)
+  # Examples: 'SA' (Saudi Arabia), 'AU' (Australia), 'UAE', 'ID' (Indonesia)
+  # Leave empty to disable residency checks
+  data_residency_region: ""  # Set to 'SA' for Saudi Aramco, 'AU' for Australian mining, etc.
+
+# ========================================
+# DEPLOYMENT SCENARIOS
+# ========================================
+
+# SCENARIO 1: Fortune 500 with strict data residency (e.g., Saudi Aramco)
+# Uncomment below and set appropriate values:
+# 
+# ai_provider: "ollama"  # OR "azure" with Saudi region
+# security:
+#   security_mode: "air-gapped"  # or "hybrid" with Azure Saudi
+#   data_residency_region: "SA"
+#   encryption_enabled: true
+#   data_masking: true
+
+
+# SCENARIO 2: Australian Mining (Privacy Act 2024 compliant)
+# 
+# ai_provider: "ollama"  # OR "azure" with AU region
+# security:
+#   security_mode: "hybrid"
+#   data_residency_region: "AU"
+#   encryption_enabled: true
+#   data_masking: true
+
+
+# SCENARIO 3: Development/Testing (local, offline)
+# 
+# ai_provider: "ollama"
+# security:
+#   security_mode: "air-gapped"
+#   encryption_enabled: false
+#   data_masking: false
+
+
+# SCENARIO 4: Cloud-based with cloud AI (e.g., OpenAI + masking)
+#
+# ai_provider: "openai"
+# api_key_env: "OPENAI_API_KEY"
+# security:
+#   security_mode: "cloud"
+#   encryption_enabled: true
+#   data_masking: true
+
+
+# ========================================
+# LOGGING & MONITORING
+# ========================================
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "safetyiq.log"
+  max_size_mb: 100
+  backup_count: 5
+
+# ========================================
+# PERFORMANCE TUNING
+# ========================================
+performance:
+  ml_model_cache: true
+  ai_analysis_timeout_seconds: 30
+  batch_processing_enabled: true
+  batch_size: 50

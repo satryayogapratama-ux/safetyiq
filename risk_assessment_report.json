@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-04-26T19:45:27.417819",
+  "total_areas": 4,
+  "areas": {
+    "area_a": {
+      "name": "Drilling Zone - Onshore Platform",
+      "risk_score": 46.7,
+      "risk_level": "MEDIUM",
+      "emoji": "\ud83d\udfe1",
+      "alerts": [
+        "\ud83d\udfe1 MEDIUM RISK: Maintain vigilance and review controls",
+        "\u26a0\ufe0f  Extreme heat: 42.0\u00b0C - increase hydration breaks and cool-down zones",
+        "\u26a0\ufe0f  Rotating shifts detected - monitor circadian disruption effects on alertness"
+      ],
+      "data_timestamp": "2026-04-26T19:45:27.417687"
+    },
+    "area_b": {
+      "name": "Coal Processing Plant - Primary Crusher",
+      "risk_score": 64.8,
+      "risk_level": "HIGH",
+      "emoji": "\ud83d\udd34",
+      "alerts": [
+        "\ud83d\udd34 HIGH RISK: Enhanced monitoring and controls required",
+        "Schedule urgent safety assessment within 24 hours",
+        "\u26a0\ufe0f  Recent major incident: 1 case(s) - RCA investigation required",
+        "\u26a0\ufe0f  Rotating shifts detected - monitor circadian disruption effects on alertness"
+      ],
+      "data_timestamp": "2026-04-26T19:45:27.417695"
+    },
+    "area_c": {
+      "name": "Heavy Equipment Maintenance Bay",
+      "risk_score": 10.9,
+      "risk_level": "LOW",
+      "emoji": "\ud83d\udfe2",
+      "alerts": [],
+      "data_timestamp": "2026-04-26T19:45:27.417697"
+    },
+    "area_d": {
+      "name": "Chemical Storage & Handling Facility",
+      "risk_score": 61.6,
+      "risk_level": "HIGH",
+      "emoji": "\ud83d\udd34",
+      "alerts": [
+        "\ud83d\udd34 HIGH RISK: Enhanced monitoring and controls required",
+        "Schedule urgent safety assessment within 24 hours",
+        "\u26a0\ufe0f  Recent major incident: 1 case(s) - RCA investigation required",
+        "\u26a0\ufe0f  Equipment maintenance critical: 35% overdue - prioritize immediately",
+        "\u26a0\ufe0f  Excessive consecutive shifts: 12 days without rest - grant immediate leave",
+        "\u26a0\ufe0f  Training gap: 72% compliance - schedule refresher courses"
+      ],
+      "data_timestamp": "2026-04-26T19:45:27.417699"
+    }
+  },
+  "summary": {
+    "critical_count": 0,
+    "high_count": 2,
+    "medium_count": 1,
+    "low_count": 1,
+    "average_risk": 46.0
+  },
+  "recommendations": [
+    "HIGH PRIORITY: Implement enhanced safety controls within 24 hours"
+  ]
+}
