@@ -1,4 +1,4 @@
-# SafetyIQ 🚨 AI-POWERED Edition
+# SafetyIQ AI-POWERED Edition
 ## Predictive HSE Incident Prevention with Machine Learning
 
 ![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)
