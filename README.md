@@ -1,11 +1,15 @@
-# SafetyIQ AI-POWERED Edition
+# SafetyIQ 🚨 AI-POWERED Edition
+
+> **Status: Open for Funding** — Spec complete, architecture designed, ML pipeline built. Ready to deploy when funded. [Contact →](mailto:satryayogapratama@gmail.com)
+
+![Status](https://img.shields.io/badge/Status-Open%20for%20Funding-blue.svg)
+
 ## Predictive HSE Incident Prevention with Machine Learning
 
 ![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)
 ![ML](https://img.shields.io/badge/ML-RandomForest-orange.svg)
 ![Accuracy](https://img.shields.io/badge/Accuracy-90%2B%25-brightgreen.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Status](https://img.shields.io/badge/Status-AI--Powered%20Production-brightgreen.svg)
 
 ---
 
